@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSeguro — Seu Escudo Digital na Comunidade | EEEP de Acopiara-CE</title>
+  <meta name="description" content="Portal educativo de segurança digital criado pelos estudantes do 2º Ano Técnico em Informática da EEEP de Acopiara em parceria com a Associação de Moradores de Acopiara-CE." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0b0c',
+            graphite: '#121215',
+            charcoal: '#18181c',
+            slateborder: '#27272d',
+            gold: {
+              DEFAULT: '#d9a441',
+              light: '#f0c45a',
+              muted: 'rgba(217, 164, 65, 0.14)',
+              border: 'rgba(217, 164, 65, 0.35)'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            editorial: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #0b0b0c;
+      color: #f4f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Skip-link acessível para leitores de tela e navegação por teclado */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: #f0c45a;
+      color: #0b0b0c;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      z-index: 100;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+      outline: 3px solid #ffffff;
+    }
+    /* Grade arquitetônica editorial sutil no fundo */
+    .editorial-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(217, 164, 65, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 164, 65, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    /* Camada de fundo fotográfico escurecido na seção Hero */
+    .hero-dark-backdrop {
+      background-image: url('image_91d15d.jpg');
+      background-size: cover;
+      background-position: 62% 28%;
+      background-repeat: no-repeat;
+      filter: brightness(0.68) contrast(1.15) saturate(0.95);
+    }
+    .hero-dark-vignette {
+      background:
+        radial-gradient(circle at 62% 38%, rgba(6, 6, 8, 0.15) 0%, rgba(6, 6, 8, 0.72) 60%, #0b0b0c 100%),
+        linear-gradient(90deg, rgba(6, 6, 8, 0.90) 0%, rgba(6, 6, 8, 0.58) 48%, rgba(6, 6, 8, 0.65) 100%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.62) 0%, rgba(6, 6, 8, 0.35) 50%, rgba(11, 11, 12, 0.95) 95%, #0b0b0c 100%);
+    }
+    /* Foco visível de alto contraste WCAG 2.1 AA */
+    *:focus-visible {
+      outline: 2px solid #f0c45a;
+      outline-offset: 3px;
+    }
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2c34;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d9a441;
+    }
+    .gold-glow {
+      box-shadow: 0 0 40px -12px rgba(217, 164, 65, 0.25);
+    }
+    #globe-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #globe-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Link de salto para acessibilidade -->
+  <a href="#main" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Faixa Superior Institucional -->
+  <div class="bg-graphite border-b border-slateborder text-xs text-zinc-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold-light animate-pulse" aria-hidden="true"></span>
+        <span>Projeto Comunitário • <strong>EEEP de Acopiara</strong> (2º Ano Técnico em Informática) &amp; <strong>Associação de Moradores de Acopiara-CE</strong></span>
+      </div>
+      <div class="flex items-center gap-4 text-zinc-400">
+        <span class="inline-flex items-center gap-1.5 text-gold-light font-medium">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Zero coleta de dados pessoais (LGPD)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal / Navegação -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-slateborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logotipo -->
+        <a href="#inicio" class="flex items-center gap-3 group rounded-lg p-1">
+          <div class="w-10 h-10 rounded-xl bg-charcoal border border-gold-border flex items-center justify-center text-xl shadow-inner group-hover:border-gold-light transition-colors" aria-hidden="true">
+            🛡️
+          </div>
+          <div>
+            <span class="block text-lg font-extrabold tracking-tight text-white leading-none">
+              Cyber<span class="text-gold-light">Seguro</span>
+            </span>
+            <span class="block text-[11px] uppercase tracking-widest text-zinc-400 mt-1">
+              Seu Escudo Digital na Comunidade
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav aria-label="Navegação principal" class="hidden xl:flex items-center gap-1">
+          <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-gold-light hover:bg-charcoal transition-colors">Início</a>
+          <a href="#globo-dados" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-gold-light hover:bg-charcoal transition-colors">Globo &amp; Dados</a>
+          <a href="#simulador" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-gold-light hover:bg-charcoal transition-colors">Simulador Anti-Golpes</a>
+          <a href="#guias" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-gold-light hover:bg-charcoal transition-colors">Guias &amp; Artigos</a>
+          <a href="#publico-alvo" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-gold-light hover:bg-charcoal transition-colors">Público-Alvo</a>
+          <a href="#sobre-equipe" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-gold-light hover:bg-charcoal transition-colors">Sobre &amp; Equipe</a>
+          <button type="button" onclick="openNewPostModal()" class="ml-1 px-3.5 py-2 rounded-lg text-sm font-semibold bg-gold-muted text-gold-light border border-gold-border hover:bg-gold hover:text-obsidian transition-colors">
+            + Nova Postagem
+          </button>
+          <a href="#contato" class="ml-1 px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white border border-slateborder hover:border-zinc-500 transition-colors">
+            Contato
+          </a>
+        </nav>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden p-2.5 rounded-xl bg-charcoal border border-slateborder text-zinc-200 hover:text-gold-light hover:border-gold-border">
+          <span class="sr-only">Abrir menu de navegação</span>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Expandido -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-graphite border-b border-slateborder px-4 pt-2 pb-5 space-y-1">
+      <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Início</a>
+      <a href="#globo-dados" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Globo &amp; Dados</a>
+      <a href="#simulador" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Simulador Anti-Golpes</a>
+      <a href="#guias" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Guias &amp; Artigos</a>
+      <a href="#publico-alvo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Público-Alvo</a>
+      <a href="#sobre-equipe" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Sobre &amp; Equipe</a>
+      <a href="#contato" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-charcoal hover:text-gold-light">Contato</a>
+      <div class="pt-2">
+        <button type="button" onclick="openNewPostModal(); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-xl bg-gold text-obsidian font-bold text-sm hover:bg-gold-light transition-colors">
+          + Criar Nova Postagem Comunitária
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="main">
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 01: HERO EDITORIAL COM FUNDO ESCURECIDO (image_91d15d.jpg)    -->
+    <!-- =================================================================== -->
+    <section id="inicio" class="relative overflow-hidden border-b border-slateborder">
+      <div class="absolute inset-0 hero-dark-backdrop pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 hero-dark-vignette pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 editorial-grid-bg pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <!-- Indicador Editorial 01 -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-light uppercase">
+            01 / ESCUDO DIGITAL COMUNITÁRIO
+          </span>
+          <span class="h-[1px] w-24 sm:w-36 bg-gold-light" aria-hidden="true"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+          <!-- Coluna Principal -->
+          <div class="lg:col-span-8 space-y-6">
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] tracking-tight">
+              Proteja sua família, seu comércio e seus dados no <span class="text-gold-light">mundo digital.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-200 max-w-2xl leading-relaxed">
+              Iniciativa educativa dos estudantes do <strong>2º Ano Técnico em Informática (EEEP de Acopiara)</strong> em resposta ao chamado da <strong>Associação de Moradores de Acopiara-CE</strong> para combater golpes de WhatsApp, phishing, Pix falso e vazamento de dados no comércio e nos lares da nossa cidade.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#simulador" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm sm:text-base transition-all shadow-lg">
+                <span>🎯</span>
+                <span>Jogar Simulador Anti-Golpes</span>
+              </a>
+              <a href="#guias" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-charcoal/85 hover:bg-zinc-800/90 backdrop-blur-sm text-white border border-slateborder hover:border-gold-border font-semibold text-sm sm:text-base transition-all">
+                <span>📚</span>
+                <span>Ler os 6 Guias Práticos</span>
+              </a>
+              <a href="#globo-dados" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-gold-light hover:text-white font-semibold text-sm transition-colors">
+                <span>🌐 Explorar Globo &amp; Dados →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cartão Lateral Editorial -->
+          <div class="lg:col-span-4">
+            <aside aria-label="Resumo da missão comunitária" class="bg-graphite/85 backdrop-blur-md border border-gold-border rounded-2xl p-6 gold-glow space-y-4">
+              <div class="flex items-center justify-between border-b border-slateborder pb-3">
+                <span class="text-xs font-mono uppercase tracking-wider text-gold-light">Origem do Projeto</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-muted text-gold-light">Acopiara • CE</span>
+              </div>
+              <p class="text-sm text-zinc-200 leading-relaxed">
+                Diante do aumento de tentativas de fraude no comércio local e contra idosos e famílias, transformamos conhecimento técnico em orientação acessível, gratuita e livre de coleta de dados.
+              </p>
+              <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+                <div class="bg-obsidian/85 rounded-xl p-2.5 border border-slateborder">
+                  <span class="block text-lg font-extrabold text-gold-light">6</span>
+                  <span class="text-[11px] text-zinc-400">Guias Práticos</span>
+                </div>
+                <div class="bg-obsidian/85 rounded-xl p-2.5 border border-slateborder">
+                  <span class="block text-lg font-extrabold text-gold-light">100%</span>
+                  <span class="text-[11px] text-zinc-400">Gratuito</span>
+                </div>
+                <div class="bg-obsidian/85 rounded-xl p-2.5 border border-slateborder">
+                  <span class="block text-lg font-extrabold text-gold-light">0</span>
+                  <span class="text-[11px] text-zinc-400">Dados Coletados</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Faixa Inferior de Acesso Rápido -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-slateborder/80">
+          <a href="#guias" class="group bg-graphite/80 hover:bg-charcoal/90 backdrop-blur-md border border-slateborder hover:border-gold-border rounded-2xl p-5 transition-all">
+            <span class="text-xs font-mono text-gold-light block mb-1">CARTILHAS ESSENCIAIS</span>
+            <h2 class="text-base font-bold text-white group-hover:text-gold-light transition-colors">Phishing, WhatsApp, Senhas, 2FA, Wi-Fi e LGPD</h2>
+            <p class="text-xs text-zinc-300 mt-1.5">Conteúdo validado em fontes oficiais (CERT.br, ANPD, Bacen, SaferNet).</p>
+          </a>
+          <a href="#globo-dados" class="group bg-graphite/80 hover:bg-charcoal/90 backdrop-blur-md border border-slateborder hover:border-gold-border rounded-2xl p-5 transition-all">
+            <span class="text-xs font-mono text-gold-light block mb-1">PANORAMA &amp; TRANSPARÊNCIA</span>
+            <h2 class="text-base font-bold text-white group-hover:text-gold-light transition-colors">Globo Interativo com Foco no Brasil</h2>
+            <p class="text-xs text-zinc-300 mt-1.5">Visualize os principais vetores de ameaças e fontes oficiais verificáveis.</p>
+          </a>
+          <a href="#simulador" class="group bg-graphite/80 hover:bg-charcoal/90 backdrop-blur-md border border-slateborder hover:border-gold-border rounded-2xl p-5 transition-all">
+            <span class="text-xs font-mono text-gold-light block mb-1">TREINAMENTO PRÁTICO</span>
+            <h2 class="text-base font-bold text-white group-hover:text-gold-light transition-colors">Desafio Escudo Digital — Acopiara</h2>
+            <p class="text-xs text-zinc-300 mt-1.5">Teste suas decisões em situações reais do dia a dia e receba dicas imediatas.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 02: GLOBO INTERATIVO FOCADO NO BRASIL & TRANSPARÊNCIA         -->
+    <!-- =================================================================== -->
+    <section id="globo-dados" class="py-16 lg:py-24 bg-graphite border-b border-slateborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho da Seção -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-light uppercase">
+                02 / PANORAMA GLOBAL &amp; FOCO NO BRASIL
+              </span>
+              <span class="h-[1px] w-20 bg-gold-light" aria-hidden="true"></span>
+            </div>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">
+              Mapa de Ameaças Digitais e Contexto Brasileiro
+            </h2>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md">
+            Arraste o globo dourado ou selecione uma região para entender os golpes mais recorrentes e acessar os guias de prevenção.
+          </p>
+        </div>
+
+        <!-- Grid Globo + Painel de Dados -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Canvas do Globo -->
+          <div class="lg:col-span-7 bg-[#090806] border border-gold-border/50 rounded-3xl p-4 sm:p-6 relative overflow-hidden gold-glow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold-light animate-ping" aria-hidden="true"></span>
+                <span class="text-xs font-mono text-gold-light uppercase tracking-wider">Foco Principal: Brasil (Acopiara-CE)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="focus-brazil-btn" class="px-3 py-1.5 rounded-lg bg-gold-muted text-gold-light border border-gold-border text-xs font-semibold hover:bg-gold hover:text-obsidian transition-colors">
+                  Centralizar Brasil
+                </button>
+                <button type="button" id="toggle-spin-btn" class="px-3 py-1.5 rounded-lg bg-charcoal text-zinc-300 border border-slateborder text-xs font-medium hover:text-white transition-colors">
+                  Rotação Suave: On
+                </button>
+              </div>
+            </div>
+
+            <!-- Container Responsivo do Canvas -->
+            <div id="globe-container" class="w-full h-[320px] sm:h-[400px] relative flex items-center justify-center">
+              <canvas id="globe-canvas" aria-label="Globo terrestre interativo em pontos dourados com destaque para o Brasil"></canvas>
+            </div>
+
+            <!-- Seletor Rápido de Regiões (Acessível via Teclado e Toque) -->
+            <div class="mt-3 pt-3 border-t border-slateborder/80 flex flex-wrap gap-2 justify-center" role="tablist" aria-label="Selecionar região no globo" id="region-selector-pills">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+
+          <!-- Painel de Detalhes & Integridade de Dados -->
+          <div class="lg:col-span-5 space-y-5">
+            <div id="region-detail-panel" class="bg-charcoal border border-gold-border rounded-3xl p-6 sm:p-7 space-y-5">
+              <!-- Preenchido via JS -->
+            </div>
+
+            <!-- Aviso de Integridade Metodológica -->
+            <div class="bg-obsidian border border-slateborder rounded-2xl p-4 text-xs text-zinc-400 leading-relaxed">
+              <strong class="text-gold-light block mb-1">Compromisso com a Integridade de Dados (Transparência):</strong>
+              Este painel não utiliza porcentagens fictícias. Indicadores numéricos aguardam validação com ano explícito nas publicações oficiais do <strong>CERT.br / NIC.br</strong>, <strong>ANPD</strong>, <strong>Banco Central</strong> e <strong>SaferNet Brasil</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 03: MINIJOGO INTERATIVO — DESAFIO ESCUDO DIGITAL ACOPIARA     -->
+    <!-- =================================================================== -->
+    <section id="simulador" class="py-16 lg:py-24 bg-obsidian border-b border-slateborder editorial-grid-bg">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-muted border border-gold-border text-gold-light text-xs font-mono uppercase tracking-wider mb-4">
+            <span>03 / SIMULADOR PRÁTICO</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">
+            Desafio Escudo Digital — Acopiara
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-300 mt-3">
+            Enfrente 6 situações reais vividas por moradores, comerciantes e estudantes da nossa comunidade. Escolha a atitude mais segura e veja a explicação imediata.
+          </p>
+        </div>
+
+        <!-- Card do Jogo -->
+        <div class="bg-graphite border border-gold-border rounded-3xl p-6 sm:p-8 lg:p-10 gold-glow">
+          <!-- Barra de Progresso e Placar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slateborder">
+            <div>
+              <span id="sim-step-label" class="text-xs font-mono uppercase tracking-wider text-gold-light block">Cenário 1 de 6</span>
+              <h3 id="sim-category-badge" class="text-base sm:text-lg font-bold text-white mt-0.5">WhatsApp &amp; Clonagem</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-obsidian border border-slateborder text-right">
+                <span class="block text-[10px] uppercase tracking-wider text-zinc-400">Pontuação</span>
+                <span id="sim-score" class="text-base font-extrabold text-gold-light">0 / 600 pts</span>
+              </div>
+              <button type="button" onclick="resetSimulator()" class="px-3.5 py-2.5 rounded-xl bg-charcoal hover:bg-zinc-800 text-zinc-300 hover:text-white border border-slateborder text-xs font-semibold transition-colors" title="Reiniciar desafio">
+                Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra Visual -->
+          <div class="w-full h-2 bg-obsidian rounded-full overflow-hidden mb-8" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="sim-progress-wrapper">
+            <div id="sim-progress-bar" class="h-full bg-gradient-to-r from-gold to-gold-light transition-all duration-300" style="width: 16.66%"></div>
+          </div>
+
+          <!-- Área da Situação e Opções -->
+          <div id="sim-stage" class="space-y-6">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 04: OS 6 GUIAS CENTRAIS + POSTAGENS DINÂMICAS                 -->
+    <!-- =================================================================== -->
+    <section id="guias" class="py-16 lg:py-24 bg-graphite border-b border-slateborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho + Filtros -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-light uppercase">
+                04 / CARTILHAS &amp; ARTIGOS OFICIAIS
+              </span>
+              <span class="h-[1px] w-20 bg-gold-light" aria-hidden="true"></span>
+            </div>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">
+              Guias Práticos de Segurança Digital
+            </h2>
+            <p class="text-sm text-zinc-300 mt-2 max-w-2xl">
+              Clique em qualquer cartilha para abrir o passo a passo completo. Todos os 6 artigos originais do projeto estão integrados abaixo.
+            </p>
+          </div>
+
+          <!-- Filtros por Tema -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar artigos por tema">
+            <button type="button" data-filter="todos" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian transition-colors">Todos (6)</button>
+            <button type="button" data-filter="Golpes" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal text-zinc-300 border border-slateborder hover:border-gold-border transition-colors">Golpes &amp; WhatsApp</button>
+            <button type="button" data-filter="Contas" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal text-zinc-300 border border-slateborder hover:border-gold-border transition-colors">Senhas &amp; 2FA</button>
+            <button type="button" data-filter="Privacidade" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal text-zinc-300 border border-slateborder hover:border-gold-border transition-colors">Wi-Fi &amp; LGPD</button>
+          </div>
+        </div>
+
+        <!-- Grid dos 6 Artigos -->
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Preenchido via JS -->
+        </div>
+
+        <!-- Área de Postagens Dinâmicas da Comunidade (#dynamic-posts) -->
+        <div class="mt-16 pt-12 border-t border-slateborder">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-gold-light">Mural Comunitário • Acopiara-CE</span>
+              <h3 class="text-2xl font-bold text-white mt-1">Alertas e Contribuições Recentes</h3>
+            </div>
+            <button type="button" onclick="openNewPostModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors self-start sm:self-auto">
+              <span>+</span>
+              <span>Adicionar Alerta Educativo</span>
+            </button>
+          </div>
+
+          <div id="dynamic-posts" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Preenchido via JS / localStorage -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 05: PÚBLICO-ALVO DA COMUNIDADE DE ACOPIARA                    -->
+    <!-- =================================================================== -->
+    <section id="publico-alvo" class="py-16 lg:py-24 bg-obsidian border-b border-slateborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-light uppercase">
+              05 / ORIENTAÇÃO POR PERFIL
+            </span>
+            <span class="h-[1px] w-20 bg-gold-light" aria-hidden="true"></span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">
+            Proteção Pensada para Cada Morador
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-300 mt-3">
+            Adaptamos nossa linguagem e exemplos para os três grupos mais visados pelos golpistas em Acopiara-CE.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Idosos e Famílias -->
+          <div class="bg-graphite border border-slateborder hover:border-gold-border rounded-3xl p-7 flex flex-col justify-between transition-all">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-gold-muted border border-gold-border flex items-center justify-center text-2xl" aria-hidden="true">
+                👵🏽
+              </div>
+              <h3 class="text-xl font-bold text-white">Idosos e Famílias</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Usuários de aplicativos bancários, <strong>Caixa Tem</strong> e benefícios sociais que recebem mensagens urgentes pelo celular.
+              </p>
+              <ul class="space-y-2.5 text-sm text-zinc-300 pt-2 border-t border-slateborder">
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Não clicar em links recebidos por SMS ou WhatsApp.</li>
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Nunca informar o código de 6 dígitos do WhatsApp a ninguém.</li>
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Confirmar por ligação antes de fazer Pix para parentes.</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openArticleModal('post-phishing.html')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-gold text-gold-light hover:text-obsidian border border-gold-border text-xs font-bold transition-colors">
+              Ler Guia contra Golpes &amp; Phishing →
+            </button>
+          </div>
+
+          <!-- Card 2: Comerciantes Locais -->
+          <div class="bg-graphite border border-slateborder hover:border-gold-border rounded-3xl p-7 flex flex-col justify-between transition-all">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-gold-muted border border-gold-border flex items-center justify-center text-2xl" aria-hidden="true">
+                🏪
+              </div>
+              <h3 class="text-xl font-bold text-white">Comerciantes Locais</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Mercadinhos, farmácias, padarias e lojas de Acopiara que vendem por WhatsApp/Instagram e recebem via Pix e maquininhas.
+              </p>
+              <ul class="space-y-2.5 text-sm text-zinc-300 pt-2 border-t border-slateborder">
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Conferir o extrato real no app do banco contra Pix agendado/falso.</li>
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Blindar o WhatsApp Comercial contra clonagem em anúncios.</li>
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Proteger cadernos e cadastros de CPF de clientes (LGPD).</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openArticleModal('post-lgpd.html')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-gold text-gold-light hover:text-obsidian border border-gold-border text-xs font-bold transition-colors">
+              Ler Guia de LGPD no Comércio →
+            </button>
+          </div>
+
+          <!-- Card 3: Jovens e Estudantes -->
+          <div class="bg-graphite border border-slateborder hover:border-gold-border rounded-3xl p-7 flex flex-col justify-between transition-all">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-gold-muted border border-gold-border flex items-center justify-center text-2xl" aria-hidden="true">
+                🎓
+              </div>
+              <h3 class="text-xl font-bold text-white">Jovens e Estudantes</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Multiplicadores digitais nas famílias e escolas, focados na proteção de redes sociais, jogos, e-mails e conexões móveis.
+              </p>
+              <ul class="space-y-2.5 text-sm text-zinc-300 pt-2 border-t border-slateborder">
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Criar senhas fortes e únicas sem repetir combinações antigas.</li>
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Ativar 2FA por aplicativo autenticador em vez de depender só de SMS.</li>
+                <li class="flex items-start gap-2"><span class="text-gold-light font-bold">✓</span> Evitar operações sensíveis em redes Wi-Fi públicas abertas.</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openArticleModal('post-2fa.html')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-gold text-gold-light hover:text-obsidian border border-gold-border text-xs font-bold transition-colors">
+              Ler Guia Prático de 2FA →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 06: ESTUDANTES RESPONSÁVEIS — 2º ANO TÉCNICO EM INFORMÁTICA   -->
+    <!-- =================================================================== -->
+    <section id="sobre-equipe" class="py-16 lg:py-20 bg-obsidian border-b border-slateborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho -->
+        <div class="max-w-3xl mb-10">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-light uppercase">
+              06 / ESTUDANTES RESPONSÁVEIS
+            </span>
+            <span class="h-[1px] w-24 bg-gold-light" aria-hidden="true"></span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">
+            Estudantes Responsáveis
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-300 mt-3">
+            Projeto desenvolvido pela turma do <strong>2º Ano do Ensino Médio Técnico em Informática (EEEP de Acopiara-CE)</strong> em parceria com a Associação de Moradores de Acopiara.
+          </p>
+        </div>
+
+        <!-- Grid dos 6 Estudantes Responsáveis -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-graphite border border-slateborder rounded-2xl p-5 hover:border-gold-border transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-muted border border-gold-border text-gold-light font-bold flex items-center justify-center mb-4">EV</div>
+            <h3 class="font-bold text-white text-base">Emanuel Vieira</h3>
+            <span class="block text-xs font-semibold text-gold-light mt-0.5 mb-2">Coordenação &amp; Planejamento</span>
+            <p class="text-xs text-zinc-400 leading-relaxed">Organização do cronograma das 4 semanas e interlocução com a Associação de Moradores de Acopiara.</p>
+          </div>
+
+          <div class="bg-graphite border border-slateborder rounded-2xl p-5 hover:border-gold-border transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-muted border border-gold-border text-gold-light font-bold flex items-center justify-center mb-4">MK</div>
+            <h3 class="font-bold text-white text-base">Maykon Kauan</h3>
+            <span class="block text-xs font-semibold text-gold-light mt-0.5 mb-2">Pesquisa &amp; Curadoria Oficial</span>
+            <p class="text-xs text-zinc-400 leading-relaxed">Validação técnica nas fontes oficiais: CERT.br, ANPD, Banco Central e SaferNet Brasil.</p>
+          </div>
+
+          <div class="bg-graphite border border-slateborder rounded-2xl p-5 hover:border-gold-border transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-muted border border-gold-border text-gold-light font-bold flex items-center justify-center mb-4">PH</div>
+            <h3 class="font-bold text-white text-base">Pedro Henrique</h3>
+            <span class="block text-xs font-semibold text-gold-light mt-0.5 mb-2">Redação &amp; Linguagem Acessível</span>
+            <p class="text-xs text-zinc-400 leading-relaxed">Adaptação dos guias para uma linguagem clara, sem jargões excessivos, voltada à comunidade.</p>
+          </div>
+
+          <div class="bg-graphite border border-slateborder rounded-2xl p-5 hover:border-gold-border transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-muted border border-gold-border text-gold-light font-bold flex items-center justify-center mb-4">AM</div>
+            <h3 class="font-bold text-white text-base">Antônio Matusael</h3>
+            <span class="block text-xs font-semibold text-gold-light mt-0.5 mb-2">Design Editorial &amp; UX</span>
+            <p class="text-xs text-zinc-400 leading-relaxed">Identidade visual, contraste acessível WCAG 2.1 AA e experiência de leitura em dispositivos móveis.</p>
+          </div>
+
+          <div class="bg-graphite border border-slateborder rounded-2xl p-5 hover:border-gold-border transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-muted border border-gold-border text-gold-light font-bold flex items-center justify-center mb-4">MC</div>
+            <h3 class="font-bold text-white text-base">Matheus Canuto</h3>
+            <span class="block text-xs font-semibold text-gold-light mt-0.5 mb-2">Desenvolvimento Frontend</span>
+            <p class="text-xs text-zinc-400 leading-relaxed">Estruturação semântica em HTML5, estilização responsiva e integração dos módulos interativos.</p>
+          </div>
+
+          <div class="bg-graphite border border-slateborder rounded-2xl p-5 hover:border-gold-border transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-muted border border-gold-border text-gold-light font-bold flex items-center justify-center mb-4">LM</div>
+            <h3 class="font-bold text-white text-base">Lucas Moreira</h3>
+            <span class="block text-xs font-semibold text-gold-light mt-0.5 mb-2">Simulador, Dados &amp; Publicação</span>
+            <p class="text-xs text-zinc-400 leading-relaxed">Implementação do simulador anti-golpes, globo interativo, testes de qualidade e publicação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 07: CONTATO INSTITUCIONAL (ACOPIARA-CE)                       -->
+    <!-- =================================================================== -->
+    <section id="contato" class="py-16 bg-graphite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="font-mono text-xs font-bold tracking-[0.2em] text-gold-light uppercase">07 / ATENDIMENTO &amp; OFICINAS</span>
+            <h2 class="font-editorial text-3xl font-bold text-white">Fale com a Equipe CyberSeguro</h2>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Tem dúvidas sobre algum guia ou deseja solicitar uma roda de conversa na Associação de Moradores ou comércio local de Acopiara? Envie sua mensagem educativa.
+            </p>
+
+            <div class="space-y-3 pt-2 text-sm text-zinc-300">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-slateborder">
+                <span class="text-gold-light" aria-hidden="true">✉️</span>
+                <div>
+                  <span class="block text-xs text-zinc-400">E-mail Institucional</span>
+                  <strong class="text-white">cyberseguro@escola.edu.br</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-slateborder">
+                <span class="text-gold-light" aria-hidden="true">📍</span>
+                <div>
+                  <span class="block text-xs text-zinc-400">Localização</span>
+                  <strong class="text-white">Escola Técnica de Acopiara-CE (EEEP de Acopiara)</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-slateborder">
+                <span class="text-gold-light" aria-hidden="true">🕒</span>
+                <div>
+                  <span class="block text-xs text-zinc-400">Horário de Atendimento</span>
+                  <strong class="text-white">Segunda a Sexta, das 8h às 17h</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário Educativo Sem Coleta Sensível -->
+          <div class="lg:col-span-7 bg-obsidian border border-slateborder rounded-2xl p-6 sm:p-8">
+            <form id="contact-form" class="space-y-4">
+              <div class="p-3 rounded-xl bg-gold-muted border border-gold-border text-xs text-zinc-200">
+                <strong>Aviso LGPD:</strong> Não informe CPF, senhas, números de cartão ou códigos SMS neste formulário.
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Seu Nome ou Apelido *</label>
+                  <input type="text" id="contact-name" required placeholder="Ex.: Maria (Bairro Centro)" class="w-full px-4 py-3 rounded-xl bg-graphite border border-slateborder text-white text-sm placeholder-zinc-500 focus:border-gold-light" />
+                </div>
+                <div>
+                  <label for="contact-topic" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Assunto</label>
+                  <select id="contact-topic" class="w-full px-4 py-3 rounded-xl bg-graphite border border-slateborder text-white text-sm focus:border-gold-light">
+                    <option value="Dúvida sobre Golpe / WhatsApp">Dúvida sobre Golpe / WhatsApp</option>
+                    <option value="Orientação para Comércio Local">Orientação para Comércio Local</option>
+                    <option value="Oficina na Associação de Moradores">Oficina na Associação de Moradores</option>
+                    <option value="Sugestão de Novo Guia">Sugestão de Novo Guia</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="contact-msg" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Mensagem *</label>
+                <textarea id="contact-msg" rows="4" required placeholder="Descreva sua dúvida ou sugestão para a equipe de estudantes..." class="w-full px-4 py-3 rounded-xl bg-graphite border border-slateborder text-white text-sm placeholder-zinc-500 focus:border-gold-light"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span id="contact-feedback" role="status" aria-live="polite" class="text-xs font-medium text-gold-light"></span>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors">
+                  Registrar Mensagem Educativa
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="bg-obsidian border-t border-slateborder py-10 text-sm text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-white font-bold text-base">
+          <span>🛡️</span>
+          <span>Cyber<span class="text-gold-light">Seguro</span> — Seu Escudo Digital na Comunidade</span>
+        </div>
+        <p class="text-xs text-zinc-400">
+          Escola Técnica de Acopiara-CE (EEEP de Acopiara) • 2º Ano Técnico em Informática • Parceria com a Associação de Moradores de Acopiara.
+        </p>
+        <p class="text-xs text-zinc-500">
+          Atendimento: Segunda a Sexta, das 8h às 17h • Contato: <span class="text-zinc-300">cyberseguro@escola.edu.br</span>
+        </p>
+      </div>
+
+      <div class="text-xs text-zinc-400 max-w-md md:text-right space-y-1">
+        <p class="text-gold-light font-semibold">Privacidade Garantida (LGPD — Lei nº 13.709/2018)</p>
+        <p>Este portal educativo não coleta, armazena em servidores ou comercializa dados pessoais dos visitantes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE LEITURA COMPLETA DOS 6 ARTIGOS (post-*.html)                 -->
+  <!-- ===================================================================== -->
+  <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-article-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="bg-graphite border border-gold-border rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Topo do Modal -->
+      <div class="px-6 py-4 bg-charcoal border-b border-slateborder flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-article-badge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-gold-muted text-gold-light border border-gold-border">Categoria</span>
+          <span id="modal-article-slug" class="text-xs font-mono text-zinc-400">post.html</span>
+        </div>
+        <button type="button" onclick="closeArticleModal()" class="p-2 rounded-lg bg-obsidian text-zinc-300 hover:text-white border border-slateborder hover:border-gold-light" aria-label="Fechar artigo">
+          ✕
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável do Artigo -->
+      <div id="modal-article-body" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-zinc-200 leading-relaxed">
+        <!-- Preenchido via JS -->
+      </div>
+
+      <!-- Rodapé do Modal -->
+      <div class="px-6 py-4 bg-charcoal border-t border-slateborder flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-zinc-400">Curadoria: Equipe CyberSeguro • EEEP de Acopiara</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="closeArticleModal(); document.getElementById('simulador').scrollIntoView({behavior:'smooth'});" class="px-4 py-2 rounded-xl bg-gold-muted text-gold-light border border-gold-border text-xs font-bold hover:bg-gold hover:text-obsidian transition-colors">
+            Praticar no Simulador
+          </button>
+          <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-xl bg-obsidian text-zinc-200 border border-slateborder text-xs font-semibold hover:text-white">
+            Fechar Leitura
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE NOVA POSTAGEM COMUNITÁRIA (criar-postagem.html)              -->
+  <!-- ===================================================================== -->
+  <div id="new-post-modal" role="dialog" aria-modal="true" aria-labelledby="modal-newpost-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="bg-graphite border border-gold-border rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-charcoal border-b border-slateborder flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-gold-light">Compatível com criar-postagem.html</span>
+          <h3 id="modal-newpost-title" class="text-lg font-bold text-white">Publicar Dica ou Alerta Comunitário</h3>
+        </div>
+        <button type="button" onclick="closeNewPostModal()" class="p-2 rounded-lg bg-obsidian text-zinc-300 hover:text-white border border-slateborder" aria-label="Fechar janela">
+          ✕
+        </button>
+      </div>
+
+      <form id="new-post-form" class="p-6 space-y-4">
+        <div class="p-3 rounded-xl bg-obsidian border border-gold-border text-xs text-zinc-300">
+          <strong class="text-gold-light">Proteção LGPD:</strong> Esta postagem fica salva apenas no seu navegador para demonstração educativa. Não inclua números de telefone reais, CPF ou nomes completos de terceiros.
+        </div>
+
+        <div>
+          <label for="post-title-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Título do Alerta *</label>
+          <input type="text" id="post-title-input" required placeholder="Ex.: Atenção a mensagens falsas sobre atualização cadastral" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white text-sm focus:border-gold-light" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="post-cat-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Categoria</label>
+            <select id="post-cat-input" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white text-sm focus:border-gold-light">
+              <option value="Golpes">Golpes</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Comércio Local">Comércio Local</option>
+              <option value="Privacidade">Privacidade &amp; LGPD</option>
+            </select>
+          </div>
+          <div>
+            <label for="post-author-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Autoria (Opcional)</label>
+            <input type="text" id="post-author-input" placeholder="Ex.: Morador(a) de Acopiara" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white text-sm focus:border-gold-light" />
+          </div>
+        </div>
+
+        <div>
+          <label for="post-summary-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Orientação Preventiva *</label>
+          <textarea id="post-summary-input" rows="4" required placeholder="Explique como identificar o golpe e como a comunidade deve agir..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-white text-sm focus:border-gold-light"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeNewPostModal()" class="px-4 py-2.5 rounded-xl bg-charcoal text-zinc-300 border border-slateborder text-sm font-medium hover:text-white">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors">
+            Publicar no Mural
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT MODULAR (GLOBO 3D, SIMULADOR, ARTIGOS E POSTAGENS)         -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. UTILITÁRIOS DE SEGURANÇA (ESCAPING XSS E ARMAZENAMENTO SEGURO)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 2. BASE DE CONHECIMENTO: 6 ARTIGOS CENTRAIS DO PROJETO CYBERSEGURO
+    // =========================================================================
+    const ARTICLES = [
+      {
+        slug: 'post-phishing.html',
+        title: 'Como Identificar e Evitar Golpes de Phishing',
+        category: 'Golpes',
+        filterGroup: 'Golpes',
+        icon: '🎣',
+        readTime: '4 min de leitura',
+        audience: 'Famílias, Idosos e Comerciantes',
+        summary: 'Aprenda a reconhecer links falsos por SMS, WhatsApp e e-mail que imitam bancos, Caixa Tem, Correios e promoções urgentes.',
+        sourceNote: 'Baseado nas orientações do CERT.br (Cartilha de Segurança para Internet) e Banco Central do Brasil.',
+        sections: [
+          {
+            heading: 'O que é o golpe de Phishing?',
+            text: 'Phishing (pescaria digital) é quando criminosos enviam mensagens falsas fingindo ser um banco, o Caixa Tem, os Correios ou uma loja conhecida. O objetivo é assustar ou criar urgência para que você clique em um link falso e digite sua senha, CPF ou dados do cartão.'
+          },
+          {
+            heading: '5 sinais clássicos de mensagem fraudulenta',
+            list: [
+              'Senso de urgência exagerado: "Sua conta será bloqueada em 2 horas" ou "Último dia para sacar benefício".',
+              'Endereço do site estranho: em vez de caixa.gov.br ou bb.com.br, aparece algo como caixa-atualiza-agora.xyz.',
+              'Erros de português, saudações genéricas ("Prezado cliente") e números de celular comuns se passando por centrais oficiais.',
+              'Promessas boas demais para ser verdade, como brindes grátis, prêmios ou "valores a receber" via link de WhatsApp.',
+              'Pedidos de senha, código SMS ou foto do cartão de crédito por formulário fora do aplicativo oficial.'
+            ]
+          },
+          {
+            heading: 'Como se proteger na prática em Acopiara',
+            list: [
+              'Nunca clique no link da mensagem: feche a conversa e abra diretamente o aplicativo oficial do seu banco ou do Gov.br.',
+              'Em caso de dúvida sobre entregas ou boletos do comércio, confira diretamente no site oficial ou ligue para o número que já conhece.',
+              'Ative a verificação em duas etapas nas suas contas para dificultar invasões mesmo se alguém descobrir sua senha.'
+            ]
+          }
+        ]
+      },
+      {
+        slug: 'post-whatsapp.html',
+        title: 'Clonagem de WhatsApp: Como se Proteger',
+        category: 'WhatsApp',
+        filterGroup: 'Golpes',
+        icon: '💬',
+        readTime: '5 min de leitura',
+        audience: 'Idosos, Famílias e Comércio Local',
+        summary: 'Entenda como os golpistas roubam contas usando o código de 6 dígitos ou foto de perfil e saiba como blindar seu WhatsApp.',
+        sourceNote: 'Validado com recomendações do CERT.br e SaferNet Brasil.',
+        sections: [
+          {
+            heading: 'Os dois golpes mais comuns no WhatsApp',
+            list: [
+              'Roubo da conta (Clonagem): o golpista finge ser de um anúncio de vendas, pesquisa de saúde, banco ou loja e pede o código de 6 dígitos que chegou por SMS no seu celular.',
+              'Perfil Falso (Conta Clonada por Foto): o criminoso usa um número novo com a foto de um filho, parente ou comerciante de Acopiara e pede um Pix urgente alegando que "trocou de número".'
+            ]
+          },
+          {
+            heading: 'Passo a passo para blindar sua conta hoje',
+            list: [
+              'Abra o WhatsApp → Configurações → Conta → Confirmação em duas etapas → Ativar.',
+              'Crie um PIN de 6 números que só você saiba (evite 123456 ou data de nascimento) e cadastre um e-mail seguro para recuperação.',
+              'Em Privacidade → Foto do perfil, mude para "Meus contatos" para impedir que estranhos copiem sua foto.'
+            ]
+          },
+          {
+            heading: 'Regra de ouro contra pedidos de Pix',
+            text: 'Recebeu mensagem de um familiar ou fornecedor pedindo dinheiro urgente por um número novo? Nunca faça a transferência na hora. Faça uma ligação de voz ou chamada de vídeo para o número antigo da pessoa para confirmar.'
+          }
+        ]
+      },
+      {
+        slug: 'post-senhas.html',
+        title: 'Senhas Seguras: Seu Primeiro Escudo Digital',
+        category: 'Senhas',
+        filterGroup: 'Contas',
+        icon: '🔑',
+        readTime: '4 min de leitura',
+        audience: 'Jovens, Estudantes e Famílias',
+        summary: 'Descubra por que datas de nascimento e sequências simples falham e aprenda o método da frase-senha fácil de lembrar.',
+        sourceNote: 'Referência técnica: Fascículo de Senhas do CERT.br / NIC.br.',
+        sections: [
+          {
+            heading: 'Por que senhas curtas são perigosas?',
+            text: 'Programas automatizados testam milhares de combinações comuns em segundos. Senhas como "123456", nome do time, nome dos filhos ou datas de aniversário são as primeiras a serem descobertas, colocando em risco seu e-mail, redes sociais e bancos.'
+          },
+          {
+            heading: 'Como criar uma frase-senha forte e memorável',
+            list: [
+              'Combine 3 ou 4 palavras sem relação óbvia, somando pelo menos 12 caracteres.',
+              'Misture letras maiúsculas, minúsculas, números e símbolos (ex.: Cafe#Acopiara2026!Sol — use sua própria frase pessoal).',
+              'Nunca use a mesma senha do banco ou do e-mail principal em sites de cadastro simples ou redes sociais.'
+            ]
+          },
+          {
+            heading: 'Onde guardar suas senhas com segurança?',
+            text: 'Evite anotar senhas em papéis soltos no balcão do comércio ou enviar para si mesmo no WhatsApp. Prefira gerenciadores confiáveis ou um caderno guardado em local privado e seguro em casa.'
+          }
+        ]
+      },
+      {
+        slug: 'post-2fa.html',
+        title: 'Guia Prático: Como Ativar a Verificação em Duas Etapas',
+        category: 'Guia Prático',
+        filterGroup: 'Contas',
+        icon: '🔐',
+        readTime: '6 min de leitura',
+        audience: 'Todos os Moradores e Estudantes',
+        summary: 'Tutorial completo para ativar 2FA no WhatsApp, Google/Gmail e Instagram, comparando SMS com Aplicativo Autenticador.',
+        sourceNote: 'Baseado nas recomendações oficiais do CERT.br e centrais de segurança das plataformas.',
+        sections: [
+          {
+            heading: 'SMS vs. Aplicativo Autenticador: qual é mais seguro?',
+            list: [
+              'Código por SMS: ajuda muito mais do que não ter nada, mas pode ficar vulnerável se houver golpe de troca de chip (SIM Swap).',
+              'Aplicativo Autenticador (Google Authenticator ou Microsoft Authenticator): gera códigos temporários direto no seu aparelho, funcionando até sem internet e protegendo melhor contra clonagem de chip.'
+            ]
+          },
+          {
+            heading: 'Checklist rápido de ativação',
+            list: [
+              'WhatsApp: Configurações → Conta → Confirmação em duas etapas → Defina seu PIN de 6 dígitos.',
+              'Google / Gmail: Conta Google → Segurança → Verificação em duas etapas → Ativar (prefira App Autenticador e salve os códigos de backup).',
+              'Instagram: Central de Contas → Senha e segurança → Autenticação de dois fatores → App de autenticação.'
+            ]
+          },
+          {
+            heading: 'Atenção aos códigos de backup',
+            text: 'Ao ativar a verificação em duas etapas no Gmail ou Instagram, anote os códigos de recuperação em local físico seguro. Eles garantem o acesso à conta caso você troque ou perca o celular.'
+          }
+        ]
+      },
+      {
+        slug: 'post-wifi.html',
+        title: 'Wi-Fi Público: Os Perigos da Conexão Gratuita',
+        category: 'Redes',
+        filterGroup: 'Privacidade',
+        icon: '📶',
+        readTime: '4 min de leitura',
+        audience: 'Jovens, Estudantes e Visitantes',
+        summary: 'Saiba quais cuidados tomar ao usar redes abertas em praças, rodoviárias, lanchonetes e estabelecimentos comerciais.',
+        sourceNote: 'Referência: Cartilha de Segurança para Internet — Redes Sem Fio (CERT.br).',
+        sections: [
+          {
+            heading: 'Quais são os riscos do Wi-Fi aberto?',
+            text: 'Redes públicas sem senha (ou com senha amplamente divulgada) podem permitir que pessoas mal-intencionadas na mesma rede interceptem dados não criptografados ou criem pontos de acesso falsos com nomes parecidos (ex.: "Praca_Gratis_Livre").'
+          },
+          {
+            heading: 'Boas práticas ao navegar fora de casa',
+            list: [
+              'Evite acessar aplicativos de banco, Caixa Tem ou fazer compras digitando cartão em Wi-Fi público — use os dados móveis (4G/5G) para essas ações.',
+              'Verifique sempre se o site possui o cadeado e começa com "https://" antes de preencher qualquer informação.',
+              'Desative a opção de "Conectar automaticamente a redes abertas" nas configurações do celular.',
+              'Para comerciantes: mantenha a rede Wi-Fi de visitantes separada da rede usada na maquininha e no computador do caixa.'
+            ]
+          }
+        ]
+      },
+      {
+        slug: 'post-lgpd.html',
+        title: 'LGPD: Seus Direitos na Era Digital',
+        category: 'Privacidade',
+        filterGroup: 'Privacidade',
+        icon: '⚖️',
+        readTime: '5 min de leitura',
+        audience: 'Comerciantes Locais e Cidadãos',
+        summary: 'Conheça a Lei nº 13.709/2018, a diferença entre dados pessoais e sensíveis, o papel da ANPD e os cuidados com o CPF no comércio.',
+        sourceNote: 'Baseado na Lei nº 13.709/2018 e guias orientativos da Autoridade Nacional de Proteção de Dados (ANPD).',
+        sections: [
+          {
+            heading: 'O que protege a Lei nº 13.709/2018 (LGPD)?',
+            text: 'A LGPD garante ao cidadão o controle sobre seus dados pessoais (nome, CPF, telefone, endereço, e-mail) e dá proteção redobrada aos dados sensíveis (saúde, biometria, religião, opinião política). Toda empresa ou serviço precisa informar por que está pedindo seus dados.'
+          },
+          {
+            heading: 'Cuidado com o CPF no balcão e direitos do titular',
+            list: [
+              'Você tem o direito de perguntar por que uma loja ou farmácia está pedindo seu CPF antes de informá-lo (princípio da finalidade e necessidade).',
+              'Você pode solicitar confirmação, correção ou exclusão de cadastros que não autorizou.',
+              'A Autoridade Nacional de Proteção de Dados (ANPD) é o órgão oficial responsável por fiscalizar e orientar sobre o cumprimento da lei no Brasil.'
+            ]
+          },
+          {
+            heading: 'Boas práticas para comerciantes de Acopiara',
+            list: [
+              'Colete apenas os dados estritamente necessários para entrega, nota fiscal ou crediário.',
+              'Guarde cadernos de anotações e fichas de clientes fora da vista de terceiros e não envie fotos de documentos de clientes em grupos públicos.'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. MÓDULO DE DADOS DO GLOBO INTERATIVO (ZERO ESTATÍSTICAS INVENTADAS)
+    // =========================================================================
+    const GLOBE_REGIONS = [
+      {
+        id: 'brasil',
+        name: 'Brasil (Foco: Acopiara-CE)',
+        tag: 'DESTAQUE PRINCIPAL • COMUNIDADE LOCAL',
+        lat: -6.09,
+        lon: -39.45,
+        summary: 'No Brasil — e refletido no ofício da Associação de Moradores de Acopiara — predominam golpes de engenharia social via WhatsApp, links falsos de benefícios/bancos (phishing) e fraudes com comprovantes falsos de Pix no comércio.',
+        officialMetricLabel: '[Dado a confirmar com fonte oficial e ano — ex: CERT.br / NIC.br — Relatório Anual de Incidentes e Banco Central]',
+        vectors: [
+          'Clonagem de WhatsApp via código SMS de 6 dígitos e contas falsas pedindo Pix.',
+          'Phishing imitando Caixa Tem, benefícios sociais, bancos e entregas dos Correios.',
+          'Exposição indevida de CPF e cadastros sem proteção (LGPD — Lei nº 13.709/2018).'
+        ],
+        sources: 'CERT.br / NIC.br, ANPD, Banco Central e SaferNet Brasil',
+        recommendedSlug: 'post-whatsapp.html',
+        recommendedTitle: 'Abrir Guia de WhatsApp'
+      },
+      {
+        id: 'america-norte',
+        name: 'América do Norte',
+        tag: 'MONITORAMENTO GLOBAL',
+        lat: 38.9,
+        lon: -97.0,
+        summary: 'Região com forte incidência de campanhas globais de phishing corporativo, roubo de credenciais reutilizadas e ataques automatizados contra contas sem verificação em duas etapas.',
+        officialMetricLabel: '[Dado a confirmar com fonte oficial e ano — ex: CISA / Relatório anual FBI IC3]',
+        vectors: [
+          'Ataques de engenharia social por e-mail e SMS (smishing).',
+          'Reaproveitamento de senhas vazadas em múltiplos serviços (credential stuffing).',
+          'Fraudes em suporte técnico falso direcionadas a idosos.'
+        ],
+        sources: 'CISA (EUA) e relatórios públicos de resposta a incidentes',
+        recommendedSlug: 'post-senhas.html',
+        recommendedTitle: 'Abrir Guia de Senhas'
+      },
+      {
+        id: 'europa',
+        name: 'União Europeia',
+        tag: 'REFERÊNCIA EM PRIVACIDADE',
+        lat: 50.1,
+        lon: 10.4,
+        summary: 'Região pioneira na proteção de dados (GDPR, referência que inspirou a LGPD brasileira), enfrentando desafios constantes de phishing bancário e proteção de redes sem fio.',
+        officialMetricLabel: '[Dado a confirmar com fonte oficial e ano — ex: ENISA Threat Landscape]',
+        vectors: [
+          'Campanhas de phishing sofisticadas usando domínios parecidos com instituições públicas.',
+          'Reforço na exigência de autenticação forte (2FA) em serviços financeiros.',
+          'Fiscalização rigorosa sobre coleta excessiva de dados pessoais.'
+        ],
+        sources: 'ENISA (Agência da UE para a Cibersegurança) e ANPD (referência comparada)',
+        recommendedSlug: 'post-lgpd.html',
+        recommendedTitle: 'Abrir Guia de LGPD'
+      },
+      {
+        id: 'asia-pacifico',
+        name: 'Ásia-Pacífico',
+        tag: 'AMBIENTE MOBILE INTENSO',
+        lat: 35.6,
+        lon: 139.6,
+        summary: 'Alta adoção de pagamentos móveis instantâneos e aplicativos de mensagens, cenário comparável ao brasileiro que exige atenção redobrada com Wi-Fi público e aplicativos falsos.',
+        officialMetricLabel: '[Dado a confirmar com fonte oficial e ano — ex: APCERT Annual Report]',
+        vectors: [
+          'Links maliciosos disseminados em aplicativos de mensagens instantâneas.',
+          'Riscos em redes Wi-Fi públicas abertas em áreas comerciais de grande circulação.',
+          'Necessidade de aplicativos autenticadores em vez de SMS.'
+        ],
+        sources: 'APCERT e boas práticas internacionais alinhadas ao CERT.br',
+        recommendedSlug: 'post-wifi.html',
+        recommendedTitle: 'Abrir Guia de Wi-Fi'
+      },
+      {
+        id: 'africa',
+        name: 'África',
+        tag: 'INCLUSÃO DIGITAL SEGURA',
+        lat: -1.2,
+        lon: 24.5,
+        summary: 'Crescimento acelerado do acesso móvel e de finanças digitais, reforçando a importância de educação comunitária acessível para proteger novos usuários contra engenharia social.',
+        officialMetricLabel: '[Dado a confirmar com fonte oficial e ano — ex: Relatórios regionais CERT / ITU]',
+        vectors: [
+          'Golpes de engenharia social envolvendo transferências móveis instantâneas.',
+          'Importância da verificação em duas etapas em contas de mensagens e e-mail.',
+          'Alfabetização digital comunitária para famílias e pequenos empreendedores.'
+        ],
+        sources: 'ITU (União Internacional de Telecomunicações) e referências CERT.br',
+        recommendedSlug: 'post-2fa.html',
+        recommendedTitle: 'Abrir Guia de 2FA'
+      }
+    ];
+
+    // =========================================================================
+    // 4. MINIJOGO EDUCATIVO: DESAFIO ESCUDO DIGITAL — ACOPIARA (6 CENÁRIOS)
+    // =========================================================================
+    const SIMULATOR_SCENARIOS = [
+      {
+        category: 'WhatsApp & Clonagem',
+        context: 'Situação real com moradores e anunciantes em Acopiara',
+        prompt: 'Você anunciou uma bicicleta usada na internet. Uma pessoa manda mensagem dizendo que é da "equipe de verificação do anúncio" e pede o código de 6 dígitos que acabou de chegar por SMS no seu celular. O que você faz?',
+        choices: [
+          {
+            text: 'Envio o código rapidamente para não perder o anúncio.',
+            correct: false,
+            feedback: 'Perigo! Esse código de 6 dígitos serve para registrar o seu WhatsApp em outro celular. Ao repassá-lo, o golpista toma sua conta e pede dinheiro aos seus contatos.'
+          },
+          {
+            text: 'NÃO envio o código, bloqueio o contato e ativo a Confirmação em Duas Etapas no WhatsApp.',
+            correct: true,
+            feedback: 'Decisão excelente! Nenhuma loja, banco ou site pede código SMS do WhatsApp. Bloquear o golpista e manter o PIN de duas etapas ativo protege sua conta e seus familiares.'
+          },
+          {
+            text: 'Mando apenas os 3 primeiros números para testar se a pessoa é confiável.',
+            correct: false,
+            feedback: 'Nunca compartilhe nenhum dígito do código de verificação. Qualquer pedido desse código por terceiros é tentativa de golpe.'
+          }
+        ],
+        recommendedSlug: 'post-whatsapp.html',
+        recommendedLabel: 'Ler Guia: Clonagem de WhatsApp'
+      },
+      {
+        category: 'Phishing & Benefícios',
+        context: 'Atenção redobrada para idosos e famílias',
+        prompt: 'Chega um SMS no celular de um familiar: "URGENTE: Seu Caixa Tem foi suspenso hoje. Clique em caixa-regulariza-beneficio.xyz e informe CPF e senha para não perder o pagamento". Qual a atitude segura?',
+        choices: [
+          {
+            text: 'Apagar a mensagem sem clicar no link e conferir a situação apenas dentro do aplicativo oficial Caixa Tem.',
+            correct: true,
+            feedback: 'Correto! Isso é um golpe clássico de Phishing. Bancos e programas sociais não enviam links estranhos por SMS pedindo senha. Sempre abra o app oficial instalado no celular.'
+          },
+          {
+            text: 'Clicar no link só para ver se o nome do familiar aparece certo na tela.',
+            correct: false,
+            feedback: 'Evite clicar em links suspeitos! Mesmo "só olhando", páginas falsas podem induzir o download de arquivos maliciosos ou imitar perfeitamente a tela do banco.'
+          },
+          {
+            text: 'Encaminhar o link no grupo da família para todo mundo testar se também foi bloqueado.',
+            correct: false,
+            feedback: 'Nunca repasse links suspeitos em grupos! Isso espalha o golpe e pode prejudicar parentes e amigos.'
+          }
+        ],
+        recommendedSlug: 'post-phishing.html',
+        recommendedLabel: 'Ler Guia: Golpes de Phishing'
+      },
+      {
+        category: 'Comércio Local & Pix',
+        context: 'Dia a dia em mercadinhos, farmácias e padarias de Acopiara',
+        prompt: 'No balcão da loja, um cliente com pressa mostra na tela do celular um comprovante de "Pix Agendado" e pede para levar as compras logo porque está atrasado. Como o comerciante deve agir?',
+        choices: [
+          {
+            text: 'Liberar a mercadoria na hora, pois o cliente mostrou o comprovante com o nome da loja.',
+            correct: false,
+            feedback: 'Cuidado! O "Pix Agendado" pode ser cancelado pelo golpista minutos depois, ou o comprovante pode ser uma imagem editada (print falso).'
+          },
+          {
+            text: 'Conferir diretamente no extrato do aplicativo bancário da loja se o valor realmente caiu na conta antes de liberar.',
+            correct: true,
+            feedback: 'Perfeito! A única confirmação válida de um Pix é visualizar o dinheiro creditado no extrato oficial do banco da loja, nunca apenas na tela do comprador.'
+          },
+          {
+            text: 'Pedir para o cliente enviar o comprovante por WhatsApp e conferir só no fim do mês.',
+            correct: false,
+            feedback: 'Esperar para conferir depois facilita o prejuízo no golpe do Pix falso ou agendado. A checagem deve ser imediata no app do banco.'
+          }
+        ],
+        recommendedSlug: 'post-whatsapp.html',
+        recommendedLabel: 'Ler Guia: Proteção no WhatsApp e Comércio'
+      },
+      {
+        category: 'Privacidade & LGPD',
+        context: 'Direitos do cidadão e cuidados no balcão (Lei nº 13.709/2018)',
+        prompt: 'Ao fazer uma compra simples paga em dinheiro, pedem seu CPF sem explicar o motivo, e você percebe um caderno aberto no balcão com CPF e telefone de vários outros moradores. O que diz a LGPD?',
+        choices: [
+          {
+            text: 'Você pode perguntar a finalidade do pedido de CPF e recusar se não for obrigatório; e o comércio deve proteger os dados dos clientes longe da vista de terceiros.',
+            correct: true,
+            feedback: 'Exato! Pela LGPD (Lei nº 13.709/2018), você tem direito de saber por que seus dados são solicitados (finalidade e necessidade), e estabelecimentos devem guardar cadastros com segurança.'
+          },
+          {
+            text: 'A LGPD vale apenas para grandes bancos na internet, não se aplica a cadernos em lojas físicas.',
+            correct: false,
+            feedback: 'Atenção: a LGPD protege dados pessoais tanto em meios digitais quanto em meios físicos (como fichas e cadernos de papel).'
+          },
+          {
+            text: 'É sempre obrigatório informar o CPF em qualquer compra, mesmo sem pedir nota fiscal.',
+            correct: false,
+            feedback: 'Não é obrigatório informar CPF sem justificativa legal ou sem necessidade informada ao consumidor.'
+          }
+        ],
+        recommendedSlug: 'post-lgpd.html',
+        recommendedLabel: 'Ler Guia: LGPD na Era Digital'
+      },
+      {
+        category: 'Wi-Fi Público & Redes',
+        context: 'Cuidado de estudantes e moradores em praças e lanchonetes',
+        prompt: 'Você está na praça central usando uma rede Wi-Fi gratuita e aberta (sem senha) e lembra que precisa pagar um boleto no aplicativo do banco. Qual a escolha mais segura?',
+        choices: [
+          {
+            text: 'Pagar o boleto no Wi-Fi gratuito mesmo para economizar dados móveis.',
+            correct: false,
+            feedback: 'Arriscado! Redes Wi-Fi públicas abertas podem ser monitoradas ou imitadas por criminosos para capturar informações sensíveis.'
+          },
+          {
+            text: 'Desconectar do Wi-Fi público e usar a internet móvel (4G/5G) do celular ou aguardar chegar ao Wi-Fi seguro de casa.',
+            correct: true,
+            feedback: 'Muito bem! Operações bancárias, senhas importantes e compras devem ser feitas apenas na sua rede móvel ou em Wi-Fi privado confiável.'
+          },
+          {
+            text: 'Pedir a senha do Wi-Fi de um desconhecido sentado ao lado e acessar o banco por lá.',
+            correct: false,
+            feedback: 'Usar a rede compartilhada de desconhecidos oferece os mesmos riscos de interceptação de dados.'
+          }
+        ],
+        recommendedSlug: 'post-wifi.html',
+        recommendedLabel: 'Ler Guia: Perigos do Wi-Fi Público'
+      },
+      {
+        category: 'Senhas & 2FA',
+        context: 'Protegendo e-mail, redes sociais e contas escolares',
+        prompt: 'Você quer reforçar ao máximo a segurança do seu Gmail e Instagram contra invasões. Qual combinação oferece a defesa mais forte?',
+        choices: [
+          {
+            text: 'Usar sua data de nascimento como senha em todos os sites para não esquecer.',
+            correct: false,
+            feedback: 'Datas de nascimento e senhas repetidas estão entre as causas mais fáceis de invasão de contas.'
+          },
+          {
+            text: 'Criar uma frase-senha única e longa para cada conta + ativar Verificação em Duas Etapas com Aplicativo Autenticador.',
+            correct: true,
+            feedback: 'Escudo completo! Frases-senha longas e únicas somadas ao 2FA via Aplicativo Autenticador bloqueiam a grande maioria das tentativas de invasão.'
+          },
+          {
+            text: 'Trocar apenas a última letra da mesma senha antiga uma vez por ano.',
+            correct: false,
+            feedback: 'Pequenas variações da mesma senha fraca continuam vulneráveis se um site sofrer vazamento de dados.'
+          }
+        ],
+        recommendedSlug: 'post-2fa.html',
+        recommendedLabel: 'Ler Guia Prático de 2FA'
+      }
+    ];
+
+    let simCurrentIndex = 0;
+    let simScore = 0;
+    let simAnsweredCurrent = false;
+
+    function renderSimulator() {
+      const stage = document.getElementById('sim-stage');
+      const stepLabel = document.getElementById('sim-step-label');
+      const catBadge = document.getElementById('sim-category-badge');
+      const scoreEl = document.getElementById('sim-score');
+      const progressBar = document.getElementById('sim-progress-bar');
+      const progressWrapper = document.getElementById('sim-progress-wrapper');
+
+      const total = SIMULATOR_SCENARIOS.length;
+      scoreEl.textContent = `${simScore} / ${total * 100} pts`;
+
+      // Tela Final de Conclusão
+      if (simCurrentIndex >= total) {
+        stepLabel.textContent = 'Treinamento Concluído';
+        catBadge.textContent = 'Relatório do Escudo Digital';
+        progressBar.style.width = '100%';
+        progressWrapper.setAttribute('aria-valuenow', String(total));
+
+        let badgeTitle = 'Guardião Digital em Formação';
+        let badgeMessage = 'Você já deu um passo importante! Recomendamos revisar os 6 guias práticos abaixo e tentar novamente para fechar 600 pontos.';
+        if (simScore >= 500) {
+          badgeTitle = 'Escudo de Ouro da Comunidade 🛡️';
+          badgeMessage = 'Excelente desempenho! Você está pronto para proteger sua família, seu comércio e ajudar outros moradores de Acopiara.';
+        } else if (simScore >= 300) {
+          badgeTitle = 'Defensor Digital Atento';
+          badgeMessage = 'Bom resultado! Vale reforçar alguns detalhes nas nossas cartilhas de WhatsApp, Phishing e LGPD.';
+        }
+
+        stage.innerHTML = `
+          <div class="text-center py-4 space-y-5">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gold-muted border border-gold-border text-3xl">
+              🏆
+            </div>
+            <div>
+              <span class="text-xs font-mono uppercase tracking-widest text-gold-light">Resultado Final</span>
+              <h4 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">${badgeTitle}</h4>
+              <p class="text-sm sm:text-base text-zinc-300 max-w-xl mx-auto mt-2">${badgeMessage}</p>
+            </div>
+            <div class="inline-block px-6 py-3 rounded-xl bg-charcoal border border-gold-border text-gold-light font-extrabold text-xl">
+              ${simScore} de ${total * 100} pontos
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button type="button" onclick="resetSimulator()" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors">
+                Jogar Novamente
+              </button>
+              <a href="#guias" class="px-6 py-3 rounded-xl bg-charcoal hover:bg-zinc-800 text-white border border-slateborder text-sm font-semibold transition-colors">
+                Ver Todas as 6 Cartilhas
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const scenario = SIMULATOR_SCENARIOS[simCurrentIndex];
+      simAnsweredCurrent = false;
+      stepLabel.textContent = `Cenário ${simCurrentIndex + 1} de ${total}`;
+      catBadge.textContent = `${scenario.category} • ${scenario.context}`;
+      progressBar.style.width = `${((simCurrentIndex + 1) / total) * 100}%`;
+      progressWrapper.setAttribute('aria-valuenow', String(simCurrentIndex + 1));
+
+      stage.innerHTML = `
+        <div class="space-y-6">
+          <div class="p-5 rounded-2xl bg-graphite border border-slateborder">
+            <p class="text-base sm:text-lg font-semibold text-white leading-relaxed">
+              "${scenario.prompt}"
+            </p>
+          </div>
+
+          <div id="sim-choices" class="space-y-3">
+            ${scenario.choices.map((choice, idx) => `
+              <button
+                type="button"
+                onclick="handleSimChoice(${idx})"
+                class="sim-choice-btn w-full text-left p-4 sm:p-5 rounded-xl bg-charcoal hover:bg-zinc-800 border border-slateborder hover:border-gold-border text-sm sm:text-base text-zinc-200 transition-all flex items-start gap-3"
+              >
+                <span class="w-7 h-7 rounded-lg bg-obsidian border border-slateborder text-gold-light font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span>${choice.text}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="sim-feedback-box" class="hidden"></div>
+        </div>
+      `;
+    }
+
+    function handleSimChoice(choiceIndex) {
+      if (simAnsweredCurrent) return;
+      simAnsweredCurrent = true;
+
+      const scenario = SIMULATOR_SCENARIOS[simCurrentIndex];
+      const selected = scenario.choices[choiceIndex];
+      const buttons = document.querySelectorAll('.sim-choice-btn');
+
+      if (selected.correct) {
+        simScore += 100;
+        document.getElementById('sim-score').textContent = `${simScore} / ${SIMULATOR_SCENARIOS.length * 100} pts`;
+      }
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-zinc-800', 'hover:border-gold-border');
+        const isCorrect = scenario.choices[idx].correct;
+        if (idx === choiceIndex && isCorrect) {
+          btn.classList.add('border-emerald-400', 'bg-emerald-950/40', 'text-white');
+        } else if (idx === choiceIndex && !isCorrect) {
+          btn.classList.add('border-rose-400', 'bg-rose-950/40', 'text-white');
+        } else if (isCorrect) {
+          btn.classList.add('border-emerald-500/60', 'bg-emerald-950/20');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      const feedbackBox = document.getElementById('sim-feedback-box');
+      feedbackBox.className = `p-5 rounded-2xl border ${
+        selected.correct
+          ? 'bg-emerald-950/30 border-emerald-500/50'
+          : 'bg-amber-950/30 border-gold-border'
+      } space-y-4`;
+
+      const isLast = simCurrentIndex === SIMULATOR_SCENARIOS.length - 1;
+      feedbackBox.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="text-xl leading-none" aria-hidden="true">${selected.correct ? '✅' : '⚠️'}</span>
+          <div>
+            <strong class="block text-sm sm:text-base ${selected.correct ? 'text-emerald-300' : 'text-gold-light'}">
+              ${selected.correct ? 'Escolha Segura! (+100 pontos)' : 'Atenção! Veja o risco desta escolha:'}
+            </strong>
+            <p class="text-sm text-zinc-200 mt-1 leading-relaxed">${selected.feedback}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slateborder/70">
+          <button
+            type="button"
+            onclick="openArticleModal('${scenario.recommendedSlug}')"
+            class="text-xs sm:text-sm font-semibold text-gold-light hover:underline"
+          >
+            📘 ${scenario.recommendedLabel} →
+          </button>
+          <button
+            type="button"
+            onclick="nextSimScenario()"
+            class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors"
+          >
+            ${isLast ? 'Ver Resultado Final →' : 'Próximo Cenário →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function nextSimScenario() {
+      simCurrentIndex += 1;
+      renderSimulator();
+    }
+
+    function resetSimulator() {
+      simCurrentIndex = 0;
+      simScore = 0;
+      simAnsweredCurrent = false;
+      renderSimulator();
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DOS 6 ARTIGOS, FILTROS E MODAL DE LEITURA (post-*.html)
+    // =========================================================================
+    function renderArticlesGrid(filter = 'todos') {
+      const grid = document.getElementById('articles-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'todos'
+        ? ARTICLES
+        : ARTICLES.filter(a => a.filterGroup === filter);
+
+      grid.innerHTML = filtered.map(article => `
+        <article class="group bg-graphite border border-slateborder hover:border-gold-border rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-gold-muted text-gold-light border border-gold-border">
+                ${article.category}
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400">${article.readTime}</span>
+            </div>
+
+            <div class="flex items-start gap-3 mb-3">
+              <span class="text-2xl leading-none mt-0.5" aria-hidden="true">${article.icon}</span>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-light transition-colors leading-snug">
+                ${article.title}
+              </h3>
+            </div>
+
+            <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+              ${article.summary}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slateborder flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-zinc-500">${article.slug}</span>
+            <button
+              type="button"
+              onclick="openArticleModal('${article.slug}')"
+              class="px-3.5 py-2 rounded-xl bg-charcoal hover:bg-gold text-gold-light hover:text-obsidian border border-gold-border text-xs font-bold transition-colors"
+            >
+              Ler Cartilha →
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Atualiza estado visual dos botões de filtro
+      document.querySelectorAll('.article-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === filter;
+        if (isActive) {
+          btn.className = 'article-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian transition-colors';
+        } else {
+          btn.className = 'article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal text-zinc-300 border border-slateborder hover:border-gold-border transition-colors';
+        }
+      });
+    }
+
+    document.querySelectorAll('.article-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderArticlesGrid(btn.dataset.filter);
+      });
+    });
+
+    function openArticleModal(slug) {
+      const article = ARTICLES.find(a => a.slug === slug) || ARTICLES[0];
+      const modal = document.getElementById('article-modal');
+      const badge = document.getElementById('modal-article-badge');
+      const slugEl = document.getElementById('modal-article-slug');
+      const body = document.getElementById('modal-article-body');
+
+      badge.textContent = `${article.category} • ${article.readTime}`;
+      slugEl.textContent = article.slug;
+
+      body.innerHTML = `
+        <div class="space-y-3 border-b border-slateborder pb-5">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl" aria-hidden="true">${article.icon}</span>
+            <span class="text-xs font-semibold text-gold-light uppercase tracking-wider">Público: ${article.audience}</span>
+          </div>
+          <h2 id="modal-article-title" class="font-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">
+            ${article.title}
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-300">${article.summary}</p>
+        </div>
+
+        <div class="space-y-6">
+          ${article.sections.map(sec => `
+            <section class="space-y-2.5">
+              <h3 class="text-lg font-bold text-gold-light">${sec.heading}</h3>
+              ${sec.text ? `<p class="text-sm sm:text-base text-zinc-200 leading-relaxed">${sec.text}</p>` : ''}
+              ${sec.list ? `
+                <ul class="space-y-2.5 text-sm sm:text-base text-zinc-200">
+                  ${sec.list.map(item => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-gold-light font-bold mt-0.5">✓</span>
+                      <span>${item}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : ''}
+            </section>
+          `).join('')}
+        </div>
+
+        <div class="p-4 rounded-xl bg-obsidian border border-gold-border/60 text-xs text-zinc-300">
+          <strong class="text-gold-light block mb-1">Referência e Curadoria (Bruno Santos &amp; Carla Oliveira):</strong>
+          ${article.sourceNote}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('article-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'article-modal') closeArticleModal();
+    });
+
+    // =========================================================================
+    // 6. MURAL DE POSTAGENS DINÂMICAS (#dynamic-posts / criar-postagem.html)
+    // =========================================================================
+    const COMMUNITY_STORAGE_KEY = 'cyberseguro_acopiara_posts_v1';
+    const DEFAULT_COMMUNITY_POSTS = [
+      {
+        id: 'seed-1',
+        title: 'Atenção no Comércio: Verifique o Pix no App do Banco',
+        category: 'Comércio Local',
+        author: 'Associação de Moradores • Acopiara',
+        date: 'Nota Preventiva',
+        summary: 'Comerciantes relataram tentativas de uso de comprovantes de "Pix Agendado". Antes de entregar o produto ou serviço, confirme sempre o saldo recebido diretamente no extrato bancário da loja.'
+      },
+      {
+        id: 'seed-2',
+        title: 'Oficina de Verificação em Duas Etapas para Famílias',
+        category: 'WhatsApp',
+        author: 'Turma 2º Ano Informática • EEEP Acopiara',
+        date: 'Ação Comunitária',
+        summary: 'Ajude pais e avós a ativarem o PIN de 6 dígitos no WhatsApp neste fim de semana. Leva menos de 2 minutos e impede a maioria das clonagens de conta.'
+      }
+    ];
+
+    function loadCommunityPosts() {
+      try {
+        const raw = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_COMMUNITY_POSTS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_COMMUNITY_POSTS];
+      } catch (err) {
+        return [...DEFAULT_COMMUNITY_POSTS];
+      }
+    }
+
+    function saveCommunityPosts(posts) {
+      try {
+        localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(posts));
+      } catch (err) {
+        // Fallback silencioso caso o navegador restrinja localStorage
+      }
+    }
+
+    function renderCommunityPosts() {
+      const container = document.getElementById('dynamic-posts');
+      if (!container) return;
+
+      const posts = loadCommunityPosts();
+      container.innerHTML = posts.map(post => `
+        <article class="bg-graphite border border-slateborder rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-gold-muted text-gold-light border border-gold-border">
+                ${escapeHtml(post.category)}
+              </span>
+              <span class="text-xs text-zinc-400">${escapeHtml(post.date)}</span>
+            </div>
+            <h4 class="text-lg font-bold text-white mb-2">${escapeHtml(post.title)}</h4>
+            <p class="text-sm text-zinc-300 leading-relaxed">${escapeHtml(post.summary)}</p>
+          </div>
+          <div class="pt-3 border-t border-slateborder flex items-center justify-between text-xs text-zinc-400">
+            <span>Por: <strong class="text-zinc-200">${escapeHtml(post.author)}</strong></span>
+            ${String(post.id).startsWith('user-') ? `
+              <button type="button" onclick="deleteCommunityPost('${escapeHtml(post.id)}')" class="text-rose-400 hover:underline font-medium">
+                Remover
+              </button>
+            ` : `<span class="text-gold-light/80 font-mono">Verificado</span>`}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function deleteCommunityPost(postId) {
+      const posts = loadCommunityPosts().filter(p => p.id !== postId);
+      saveCommunityPosts(posts);
+      renderCommunityPosts();
+    }
+
+    function openNewPostModal() {
+      const modal = document.getElementById('new-post-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      const titleInput = document.getElementById('post-title-input');
+      if (titleInput) titleInput.focus();
+    }
+
+    function closeNewPostModal() {
+      const modal = document.getElementById('new-post-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('new-post-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'new-post-modal') closeNewPostModal();
+    });
+
+    document.getElementById('new-post-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('post-title-input').value.trim();
+      const category = document.getElementById('post-cat-input').value;
+      const author = document.getElementById('post-author-input').value.trim() || 'Morador(a) de Acopiara';
+      const summary = document.getElementById('post-summary-input').value.trim();
+
+      if (!title || !summary) return;
+
+      const posts = loadCommunityPosts();
+      posts.unshift({
+        id: `user-${Date.now()}`,
+        title,
+        category,
+        author,
+        date: 'Publicado hoje (local)',
+        summary
+      });
+
+      saveCommunityPosts(posts);
+      renderCommunityPosts();
+      e.target.reset();
+      closeNewPostModal();
+    });
+
+    // =========================================================================
+    // 7. GLOBO INTERATIVO DE ESFERA DUPLA & PIXELS DOURADOS (ESTILO image_91d464)
+    // =========================================================================
+    let selectedRegionId = 'brasil';
+    let autoSpin = true;
+    // Ângulos iniciais calibrados para centralizar o Brasil (-6° lat, -45° lon) de frente para o usuário
+    let rotY = 0.78;
+    let rotX = -0.18;
+    let targetRotY = 0.78;
+    let targetRotX = -0.18;
+    let outerShellRotY = 0.25;
+    let isDragging = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+
+    // Pontos geográficos em grade densa formando continentes em pixels dourados e pontos luminosos
+    const CONTINENT_POINTS = [];
+    const OUTER_SHELL_POINTS = [];
+    const AMBIENT_SPARKS = [];
+
+    (function buildWorldLattice() {
+      // 1. Esfera principal densa (grade de quadradinhos luminosos nos continentes)
+      for (let lat = -72; lat <= 74; lat += 2.6) {
+        const cosFactor = Math.max(0.22, Math.cos((lat * Math.PI) / 180));
+        const stepLon = 2.6 / cosFactor;
+        for (let lon = -180; lon < 180; lon += stepLon) {
+          // Recorte refinado da América do Sul e Brasil
+          const isBrazil =
+            lat >= -33 && lat <= 5 &&
+            lon >= -73 && lon <= -34.5 &&
+            !(lat < -22 && lon < -58) &&
+            !(lat < -28 && lon < -54) &&
+            !(lat > 1 && lon > -49);
+
+          const isSouthAmerica =
+            !isBrazil &&
+            lat >= -55 && lat <= 12 &&
+            lon >= -81 && lon <= -35 &&
+            !(lat < -24 && lon > -53) &&
+            !(lat < -42 && lon < -76);
+
+          const isNorthAmerica =
+            lat >= 14 && lat <= 70 &&
+            lon >= -138 && lon <= -54 &&
+            !(lat < 27 && lon > -80) &&
+            !(lat > 52 && lon < -130);
+
+          const isGreenland =
+            lat >= 60 && lat <= 78 &&
+            lon >= -52 && lon <= -20;
+
+          const isEurope =
+            lat >= 36 && lat <= 70 &&
+            lon >= -10 && lon <= 45 &&
+            !(lat < 42 && lon > 28);
+
+          const isAfrica =
+            lat >= -35 && lat <= 36 &&
+            lon >= -17 && lon <= 51 &&
+            !(lat < 4 && lon < 8) &&
+            !(lat > 12 && lon > 44);
+
+          const isAsia =
+            lat >= 5 && lat <= 70 &&
+            lon >= 46 && lon <= 145 &&
+            !(lat < 18 && lon < 68);
+
+          const isOceania =
+            lat >= -42 && lat <= -11 &&
+            lon >= 113 && lon <= 175;
+
+          const isLand =
+            isBrazil || isSouthAmerica || isNorthAmerica || isGreenland ||
+            isEurope || isAfrica || isAsia || isOceania;
+
+          if (!isLand) continue;
+
+          // Identifica nós costeiros/urbanos de brilho intenso (como na imagem de referência)
+          const coastalHotspot =
+            (isBrazil && lon > -46 && lat > -25 && lat < -3) || // Nordeste e Sudeste do Brasil
+            (isNorthAmerica && lon > -82 && lat > 25 && lat < 44) || // Costa Leste EUA
+            (isEurope && lon > -2 && lon < 24 && lat > 44 && lat < 60) || // Europa Central/Norte
+            (isAfrica && ((lat > -5 && lat < 10 && lon < 12) || (lat < -25 && lon > 18)));
+
+          const pseudoRand = Math.abs(Math.sin(lat * 12.9898 + lon * 78.233));
+          const isHotspot = coastalHotspot && pseudoRand > 0.72;
+
+          CONTINENT_POINTS.push({
+            lat: (lat * Math.PI) / 180,
+            lon: (lon * Math.PI) / 180,
+            isBrazil,
+            isHotspot,
+            intensity: 0.45 + pseudoRand * 0.55
+          });
+        }
+      }
+
+      // 2. Segunda casca esférica externa translúcida (halo pontilhado característico de image_91d464)
+      for (let lat = -80; lat <= 80; lat += 4.2) {
+        const cosFactor = Math.max(0.25, Math.cos((lat * Math.PI) / 180));
+        const stepLon = 4.2 / cosFactor;
+        for (let lon = -180; lon < 180; lon += stepLon) {
+          const hash = Math.abs(Math.cos(lat * 19.1 + lon * 43.7));
+          if (hash > 0.28) {
+            OUTER_SHELL_POINTS.push({
+              lat: (lat * Math.PI) / 180,
+              lon: (lon * Math.PI) / 180,
+              alpha: 0.12 + hash * 0.26
+            });
+          }
+        }
+      }
+
+      // 3. Partículas douradas flutuantes no espaço ao redor do globo
+      for (let i = 0; i < 28; i++) {
+        AMBIENT_SPARKS.push({
+          nx: ((i * 37) % 100) / 100,
+          ny: ((i * 61 + 17) % 100) / 100,
+          size: (i % 3 === 0) ? 2.1 : 1.2,
+          phase: i * 0.7
+        });
+      }
+    })();
+
+    function selectRegion(regionId, centerGlobe = true) {
+      selectedRegionId = regionId;
+      const region = GLOBE_REGIONS.find(r => r.id === regionId) || GLOBE_REGIONS[0];
+
+      if (centerGlobe) {
+        autoSpin = false;
+        updateSpinButtonLabel();
+        targetRotY = -(region.lon * Math.PI) / 180;
+        targetRotX = (region.lat * Math.PI) / 180 * 0.75;
+      }
+
+      // Atualiza botões pílula
+      const pills = document.getElementById('region-selector-pills');
+      pills.innerHTML = GLOBE_REGIONS.map(r => {
+        const active = r.id === selectedRegionId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectRegion('${r.id}', true)"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              active
+                ? 'bg-gold text-obsidian shadow-sm'
+                : 'bg-charcoal text-zinc-300 border border-slateborder hover:border-gold-border hover:text-white'
+            }"
+          >
+            ${r.id === 'brasil' ? '🇧🇷 ' : ''}${r.name.split(' (')[0]}
+          </button>
+        `;
+      }).join('');
+
+      // Atualiza painel lateral sincronizado
+      const panel = document.getElementById('region-detail-panel');
+      panel.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-gold-muted text-gold-light border border-gold-border">
+              ${region.tag}
+            </span>
+            <span class="text-xs font-mono text-zinc-400">Lat ${region.lat}° • Lon ${region.lon}°</span>
+          </div>
+
+          <div>
+            <h3 class="font-editorial text-2xl font-bold text-white">${region.name}</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mt-2">${region.summary}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian border border-gold-border/60">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-gold-light block mb-1">
+              Indicador Estatístico Oficial
+            </span>
+            <p class="text-xs sm:text-sm font-medium text-zinc-200">
+              ${region.officialMetricLabel}
+            </p>
+          </div>
+
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-2.5">
+              Principais Vetores de Atenção:
+            </span>
+            <ul class="space-y-2 text-xs sm:text-sm text-zinc-200">
+              ${region.vectors.map(v => `
+                <li class="flex items-start gap-2">
+                  <span class="text-gold-light font-bold">›</span>
+                  <span>${v}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-3 border-t border-slateborder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-[11px] text-zinc-400">Fontes: ${region.sources}</span>
+            <button
+              type="button"
+              onclick="openArticleModal('${region.recommendedSlug}')"
+              class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-xs transition-colors shrink-0"
+            >
+              ${region.recommendedTitle} →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSpinButtonLabel() {
+      const btn = document.getElementById('toggle-spin-btn');
+      if (btn) btn.textContent = `Rotação Suave: ${autoSpin ? 'On' : 'Off'}`;
+    }
+
+    function initGlobeCanvas() {
+      const canvas = document.getElementById('globe-canvas');
+      const container = document.getElementById('globe-container');
+      const ctx = canvas.getContext('2d');
+      let markerScreenCoords = [];
+
+      updateSpinButtonLabel();
+
+      function resizeCanvas() {
+        const rect = container.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        canvas.style.width = `${rect.width}px`;
+        canvas.style.height = `${rect.height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Interação Mouse e Toque
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        autoSpin = false;
+        updateSpinButtonLabel();
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastPointerX;
+        const dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        targetRotY += dx * 0.0075;
+        targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX + dy * 0.0075));
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        // Detecta clique próximo a algum marcador regional
+        const rect = canvas.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+        for (const m of markerScreenCoords) {
+          const dist = Math.hypot(clickX - m.x, clickY - m.y);
+          if (dist <= 22) {
+            selectRegion(m.id, true);
+            break;
+          }
+        }
+      });
+
+      document.getElementById('focus-brazil-btn').addEventListener('click', () => {
+        selectRegion('brasil', true);
+      });
+
+      document.getElementById('toggle-spin-btn').addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        updateSpinButtonLabel();
+      });
+
+      function projectPoint(latRad, lonRad, radius, cx, cy, customRotY = rotY) {
+        const adjustedLon = lonRad + customRotY;
+        const cosLat = Math.cos(latRad);
+        const sinLat = Math.sin(latRad);
+        const cosLon = Math.cos(adjustedLon);
+        const sinLon = Math.sin(adjustedLon);
+
+        // Coordenadas 3D na esfera
+        const x0 = radius * cosLat * sinLon;
+        const y0 = -radius * sinLat;
+        const z0 = radius * cosLat * cosLon;
+
+        // Inclinação X
+        const cosTilt = Math.cos(rotX);
+        const sinTilt = Math.sin(rotX);
+        const y1 = y0 * cosTilt - z0 * sinTilt;
+        const z1 = y0 * sinTilt + z0 * cosTilt;
+
+        return {
+          x: cx + x0,
+          y: cy + y1,
+          z: z1
+        };
+      }
+
+      let pulsePhase = 0;
+
+      function drawFrame() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const cx = w / 2;
+        const cy = h / 2;
+        const innerRadius = Math.min(w, h) * 0.36;
+        const outerRadius = innerRadius * 1.24;
+
+        if (autoSpin && !isDragging) {
+          targetRotY += 0.0022;
+        }
+        outerShellRotY -= 0.0012;
+        rotY += (targetRotY - rotY) * 0.1;
+        rotX += (targetRotX - rotX) * 0.1;
+        pulsePhase += 0.045;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Fundo atmosférico âmbar quente (inspirado em image_91d464.png)
+        const bgWarmGlow = ctx.createRadialGradient(cx * 0.92, cy * 0.95, innerRadius * 0.15, cx, cy, outerRadius * 1.45);
+        bgWarmGlow.addColorStop(0, 'rgba(217, 145, 32, 0.22)');
+        bgWarmGlow.addColorStop(0.45, 'rgba(145, 88, 14, 0.11)');
+        bgWarmGlow.addColorStop(0.85, 'rgba(24, 16, 6, 0.04)');
+        bgWarmGlow.addColorStop(1, 'rgba(9, 8, 6, 0)');
+        ctx.fillStyle = bgWarmGlow;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Partículas douradas flutuantes no ambiente
+        for (const sp of AMBIENT_SPARKS) {
+          const sx = sp.nx * w;
+          const sy = sp.ny * h;
+          const twinkle = 0.25 + 0.55 * Math.abs(Math.sin(pulsePhase * 0.6 + sp.phase));
+          ctx.fillStyle = `rgba(255, 214, 112, ${twinkle})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. Casca esférica externa translúcida (matriz de micropontos dourados ao redor)
+        for (let i = 0; i < OUTER_SHELL_POINTS.length; i++) {
+          const opt = OUTER_SHELL_POINTS[i];
+          const p = projectPoint(opt.lat, opt.lon, outerRadius, cx, cy, rotY * 0.55 + outerShellRotY);
+          const depthRatio = (p.z + outerRadius) / (2 * outerRadius);
+          const alpha = opt.alpha * (0.3 + depthRatio * 0.7);
+          ctx.fillStyle = `rgba(218, 152, 42, ${alpha.toFixed(3)})`;
+          ctx.fillRect(p.x - 0.7, p.y - 0.7, 1.4, 1.4);
+        }
+
+        // 4. Núcleo sombreado da esfera interna para dar profundidade 3D real
+        const sphereCore = ctx.createRadialGradient(
+          cx - innerRadius * 0.28,
+          cy - innerRadius * 0.25,
+          innerRadius * 0.1,
+          cx,
+          cy,
+          innerRadius
+        );
+        sphereCore.addColorStop(0, 'rgba(42, 28, 8, 0.55)');
+        sphereCore.addColorStop(0.7, 'rgba(14, 11, 6, 0.82)');
+        sphereCore.addColorStop(1, 'rgba(8, 7, 5, 0.94)');
+        ctx.fillStyle = sphereCore;
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 5. Matriz de quadradinhos/pixels dourados nos continentes (hemisfério traseiro sutil + frontal brilhante)
+        for (let i = 0; i < CONTINENT_POINTS.length; i++) {
+          const pt = CONTINENT_POINTS[i];
+          const p = projectPoint(pt.lat, pt.lon, innerRadius, cx, cy, rotY);
+          const depthRatio = (p.z + innerRadius) / (2 * innerRadius);
+
+          if (p.z < 0) {
+            // Silhueta traseira translúcida para efeito holográfico 3D
+            ctx.fillStyle = `rgba(184, 121, 24, ${(0.06 + depthRatio * 0.14).toFixed(3)})`;
+            ctx.fillRect(p.x - 0.8, p.y - 0.8, 1.6, 1.6);
+            continue;
+          }
+
+          if (pt.isHotspot) {
+            // Pontos urbanos/costeiros super luminosos (halo + núcleo branco-dourado)
+            const glowRadius = 5.5 + Math.sin(pulsePhase + i) * 1.4;
+            const hotspotGlow = ctx.createRadialGradient(p.x, p.y, 0.2, p.x, p.y, glowRadius);
+            hotspotGlow.addColorStop(0, 'rgba(255, 244, 198, 0.95)');
+            hotspotGlow.addColorStop(0.4, 'rgba(240, 184, 65, 0.55)');
+            hotspotGlow.addColorStop(1, 'rgba(240, 184, 65, 0)');
+            ctx.fillStyle = hotspotGlow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, glowRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fff5cc';
+            ctx.fillRect(p.x - 1.3, p.y - 1.3, 2.6, 2.6);
+          } else if (pt.isBrazil) {
+            // Brasil em destaque dourado vibrante em matriz de pixels
+            const alpha = Math.min(1, (0.55 + depthRatio * 0.45) * pt.intensity + 0.2);
+            ctx.fillStyle = `rgba(255, 212, 102, ${alpha.toFixed(3)})`;
+            ctx.fillRect(p.x - 1.35, p.y - 1.35, 2.7, 2.7);
+          } else {
+            // Demais continentes em pixels âmbar/dourados
+            const alpha = (0.32 + depthRatio * 0.62) * pt.intensity;
+            ctx.fillStyle = `rgba(224, 162, 52, ${alpha.toFixed(3)})`;
+            ctx.fillRect(p.x - 1.15, p.y - 1.15, 2.3, 2.3);
+          }
+        }
+
+        // 6. Flare Óptico Dourado Anamórfico (Lens Flare na borda superior esquerda, como em image_91d464.png)
+        const flareX = cx - innerRadius * 0.92;
+        const flareY = cy - innerRadius * 0.52;
+        const flarePulse = 0.92 + 0.08 * Math.sin(pulsePhase * 0.8);
+
+        // Halo circular do flare
+        const flareHalo = ctx.createRadialGradient(flareX, flareY, 1, flareX, flareY, innerRadius * 0.46 * flarePulse);
+        flareHalo.addColorStop(0, 'rgba(255, 248, 215, 0.95)');
+        flareHalo.addColorStop(0.18, 'rgba(245, 194, 78, 0.55)');
+        flareHalo.addColorStop(0.5, 'rgba(217, 145, 32, 0.16)');
+        flareHalo.addColorStop(1, 'rgba(217, 145, 32, 0)');
+        ctx.fillStyle = flareHalo;
+        ctx.beginPath();
+        ctx.arc(flareX, flareY, innerRadius * 0.46 * flarePulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Feixe horizontal anamórfico característico
+        const beamWidth = innerRadius * 1.35;
+        const beamGrad = ctx.createLinearGradient(flareX - beamWidth * 0.65, flareY, flareX + beamWidth * 0.85, flareY);
+        beamGrad.addColorStop(0, 'rgba(245, 194, 78, 0)');
+        beamGrad.addColorStop(0.35, 'rgba(245, 194, 78, 0.42)');
+        beamGrad.addColorStop(0.45, 'rgba(255, 250, 224, 0.95)');
+        beamGrad.addColorStop(0.58, 'rgba(245, 194, 78, 0.45)');
+        beamGrad.addColorStop(1, 'rgba(245, 194, 78, 0)');
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(flareX - beamWidth * 0.65, flareY - 1.6, beamWidth * 1.5, 3.2);
+
+        // 7. Marcadores interativos das regiões
+        markerScreenCoords = [];
+        for (const reg of GLOBE_REGIONS) {
+          const p = projectPoint((reg.lat * Math.PI) / 180, (reg.lon * Math.PI) / 180, innerRadius, cx, cy, rotY);
+          if (p.z <= 0) continue;
+
+          markerScreenCoords.push({ id: reg.id, x: p.x, y: p.y });
+          const isSelected = reg.id === selectedRegionId;
+          const isBr = reg.id === 'brasil';
+
+          if (isSelected || isBr) {
+            const ringR = (isBr ? 9.5 : 7.5) + Math.sin(pulsePhase) * 2.8;
+            ctx.strokeStyle = isBr ? 'rgba(255, 232, 148, 0.88)' : 'rgba(240, 196, 90, 0.65)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = isSelected || isBr ? '#fff3bf' : '#f0c45a';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isBr ? 4.4 : 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = isBr || isSelected ? '700 12px Inter, sans-serif' : '500 11px Inter, sans-serif';
+          ctx.fillStyle = isBr || isSelected ? '#ffffff' : '#e4e4e7';
+          const label = isBr ? 'BRASIL • Acopiara-CE' : reg.name.split(' (')[0];
+          ctx.fillText(label, p.x + 10, p.y + 4);
+        }
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      drawFrame();
+    }
+
+    // =========================================================================
+    // 8. MENU MOBILE, FORMULÁRIO DE CONTATO E FECHAMENTO POR ESC
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById('contact-feedback');
+      feedback.textContent = '✓ Mensagem registrada localmente! Para contato direto: cyberseguro@escola.edu.br (Seg a Sex, 8h às 17h).';
+      e.target.reset();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArticleModal();
+        closeNewPostModal();
+        closeMobileMenu();
+      }
+    });
+
+    // Inicialização segura após carregamento da janela
+    window.addEventListener('load', () => {
+      renderArticlesGrid('todos');
+      renderCommunityPosts();
+      renderSimulator();
+      selectRegion('brasil', false);
+      initGlobeCanvas();
+    });
+  </script>
+</body>
+</html>
